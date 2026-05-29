@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watasai Partner | Wara Wara Construction & General Services</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        :root {
+            --primary: #FF7A00; --secondary: #0A1D37; --dark-blue: #061324;
+            --light-bg: #F4F6F9; --white: #FFFFFF; --text-dark: #1E293B; --text-muted: #64748B;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+        html, body { background-color: var(--light-bg); color: var(--text-dark); overflow-x: hidden; scroll-behavior: smooth; }
+        header { background-color: var(--secondary); position: fixed; width: 100%; top: 0; left: 0; z-index: 2000; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 1.5rem; height: 70px; }
+        .logo-wrapper { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 48px; width: auto; display: block; }
+        nav ul { display: flex; list-style: none; gap: 1.5rem; align-items: center; }
+        nav ul li a { color: #CBD5E1; text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+        nav ul li a:hover, nav ul li a.active { color: var(--primary); }
+        .mobile-menu-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; padding: 0.5rem; z-index: 2500; }
+        
+        .partner-section { max-width: 1200px; margin: 110px auto 60px; padding: 0 1.5rem; }
+        .partner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .partner-content h2 { color: var(--secondary); font-size: 2rem; font-weight: 700; margin-bottom: 1rem; }
+        .partner-content p { color: #475569; font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; }
+        
+        .feature-card { background: var(--white); padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.02); border-left: 4px solid var(--primary); margin-bottom: 1rem; }
+        .feature-card h4 { color: var(--secondary); font-weight: 700; margin-bottom: 0.3rem; }
+        .feature-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0; }
+        
+        .image-placeholder-box { background: #E2E8F0; width: 100%; height: 400px; border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 2px dashed #94A3B8; color: #64748B; font-weight: 600; text-align: center; padding: 20px; }
+        .mobile-quick-actions { display: none; position: fixed; bottom: 0; left: 0; width: 100%; background-color: var(--secondary); grid-template-columns: 1fr 1fr; z-index: 1500; border-top: 2px solid var(--primary); }
+        .quick-action-link { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--white); text-decoration: none; padding: 0.6rem; font-size: 0.75rem; font-weight: 500; gap: 0.2rem; border-right: 1px solid #1E293B; }
+        .quick-action-link i { font-size: 1.1rem; color: var(--primary); }
+        footer { background-color: var(--dark-blue); color: #64748B; padding: 2.5rem 1.5rem; text-align: center; font-size: 0.85rem; }
+        
+        @media (max-width: 991px) {
+            .mobile-menu-toggle { display: block; }
+            nav { position: fixed; top: 70px; left: -100%; width: 280px; height: calc(100vh - 70px); background-color: var(--dark-blue); transition: all 0.3s ease; padding: 2rem 1.5rem; z-index: 1800; }
+            nav.mobile-active { left: 0; }
+            nav ul { flex-direction: column; align-items: flex-start; gap: 1.8rem; }
+            .partner-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+        }
+        @media (max-width: 576px) { .partner-section { margin-top: 95px; padding-bottom: 100px; } .mobile-quick-actions { display: grid; } footer { padding-bottom: 5rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-wrapper">
+                <img src="logo.png" alt="Wara Wara Logo" class="logo-img" onerror="this.style.display='none'; document.getElementById('fbText').style.display='block';">
+                <div id="fbText" class="logo-fallback" style="display: none;">WARA WARA <span>CONSTRUCTION & GENERAL SERVICES</span></div>
+            </a>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()"><i class="fa-solid fa-bars" id="menuIcon"></i></button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="store.html">Materials Store</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="watasai.html" class="active">Watasai Partner</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="partner-section">
+        <div class="partner-grid">
+            <div class="partner-content">
+                <h2>Watasai Stone Investment</h2>
+                <p>As the cornerstone joint venture partner of Wara Wara Construction, <strong>Watasai Stone Investment</strong> handles the commercial coordination, bulk capital financing, and wholesale sales integration for our material lines.</p>
+                <p>By synchronizing supply networks, Watasai coordinates the flow of premium infrastructure components directly to residential and commercial job sites across the region.</p>
+                
+                <div class="feature-card">
+                    <h4>Wholesale Sales Coordination</h4>
+                    <p>Managing complete business-to-business order distribution pipelines for cement, reinforcement steel, aggregates, and conduit products.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Electrical Materials Pipeline</h4>
+                    <p>Coordinating direct manufacturing supply lines for industrial distribution boards, wiring reels, and certified off-grid components.</p>
+                </div>
+            </div>
+            <div>
+                <div class="image-placeholder-box">
+                    <span>Investment Alliance Asset Image Space<br><small style="color:#94A3B8; font-weight:normal;">(Drop partnership imagery or fleet graphics here)</small></span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="mobile-quick-actions">
+        <a href="tel:+23276667575" class="quick-action-link"><i class="fa-solid fa-phone"></i><span>Call Office</span></a>
+        <a href="https://wa.me." target="_blank" class="quick-action-link" style="border-right: none;"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+    </div>
+
+    <footer><p>&copy; 2026 Wara Wara Construction & General Services Joint Venture. All Rights Reserved.</p></footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            const menuIcon = document.getElementById('menuIcon');
+            nav.classList.toggle('mobile-active');
+            if (nav.classList.contains('mobile-active')) { menuIcon.className = 'fa-solid fa-xmark'; }
+            else { menuIcon.className = 'fa-solid fa-bars'; }
+        }
+        document.addEventListener('click', function(e) {
+            const nav = document.getElementById('mainNav');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            if (nav.classList.contains('mobile-active') && !nav.contains(e.target) && !toggle.contains(e.target)) { toggleMobileMenu(); }
+        });
+    </script>
+</body>
+</html>

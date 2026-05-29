@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Wara Wara Construction & General Services</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        :root {
+            --primary: #FF7A00;       /* Gold/Orange Branding Accent */
+            --secondary: #0A1D37;     /* Deep Corporate Navy */
+            --dark-blue: #061324;     /* Core Site Base Canvas */
+            --light-bg: #F4F6F9;      /* Background Layout Gray Tint */
+            --white: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+        }
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        header {
+            background-color: var(--secondary);
+            position: fixed; width: 100%; top: 0; left: 0; z-index: 2000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0.8rem 1.5rem; height: 70px;
+        }
+        .logo-wrapper { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 48px; width: auto; object-fit: contain; display: block; }
+        .logo-fallback {
+            color: var(--white); font-weight: 700; font-size: 1.1rem;
+            text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;
+        }
+        .logo-fallback span {
+            color: var(--primary); display: block; font-size: 0.75rem;
+            font-weight: 500; letter-spacing: 1px;
+        }
+        nav ul { display: flex; list-style: none; gap: 1.5rem; align-items: center; }
+        nav ul li a {
+            color: #CBD5E1; text-decoration: none;
+            font-weight: 500; font-size: 0.95rem; padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+        nav ul li a:hover, nav ul li a.active { color: var(--primary); }
+        .mobile-menu-toggle {
+            display: none; background: none; border: none;
+            color: var(--white); font-size: 1.5rem; cursor: pointer;
+            padding: 0.5rem; z-index: 2500;
+        }
+
+        /* About Us Content Layout */
+        .about-section {
+            max-width: 1200px; margin: 110px auto 60px;
+            padding: 0 1.5rem;
+        }
+        .about-header { margin-bottom: 2.5rem; }
+        .about-header h2 { color: var(--secondary); font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .about-header p { color: var(--text-muted); font-size: 1rem; }
+
+        .about-layout {
+            display: grid; grid-template-columns: 2fr 1fr; gap: 2.5rem; margin-bottom: 4rem;
+        }
+        .story-card {
+            background: var(--white); padding: 2.5rem; border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        .story-card p { color: #475569; font-size: 1rem; line-height: 1.8; margin-bottom: 1.5rem; }
+        .story-card p:last-child { margin-bottom: 0; }
+        
+        .values-sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+        .value-box {
+            background: var(--white); padding: 1.8rem; border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03); border-left: 4px solid var(--primary);
+        }
+        .value-box h4 { color: var(--secondary); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .value-box h4 i { color: var(--primary); }
+        .value-box p { color: #64748B; font-size: 0.9rem; line-height: 1.6; }
+
+        /* Leadership Section */
+        .team-title { color: var(--secondary); font-size: 1.6rem; font-weight: 700; margin-bottom: 1.5rem; position: relative; padding-bottom: 0.5rem; }
+        .team-title::after { content: ''; position: absolute; left: 0; bottom: 0; width: 50px; height: 3px; background-color: var(--primary); }
+        
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 350px)); gap: 2rem; }
+        .team-card {
+            background: var(--white); border-radius: 8px; overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03); border-top: 4px solid var(--secondary);
+            padding: 2.5rem 2rem; text-align: center; transition: transform 0.3s ease;
+        }
+        .team-card:hover { transform: translateY(-4px); border-top-color: var(--primary); }
+        
+        /* Profile Image / Fallback Container */
+        .avatar-container {
+            width: 140px; height: 140px; background-color: #E2E8F0;
+            border-radius: 50%; margin: 0 auto 1.5rem; display: flex;
+            align-items: center; justify-content: center; border: 2px dashed #94A3B8;
+            overflow: hidden;
+        }
+        .avatar-container img { width: 100%; height: 100%; object-fit: cover; }
+        .avatar-fallback-text { font-size: 0.8rem; font-weight: 600; color: #64748B; padding: 0 10px; }
+
+        .team-card h3 { color: var(--secondary); font-size: 1.25rem; font-weight: 700; margin-bottom: 0.3rem; }
+        .team-card .role { display: block; color: var(--primary); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem; }
+        .team-card .bio { color: #64748B; font-size: 0.9rem; line-height: 1.6; }
+
+        .mobile-quick-actions {
+            display: none; position: fixed; bottom: 0; left: 0; width: 100%;
+            background-color: var(--secondary); grid-template-columns: 1fr 1fr;
+            z-index: 1500; border-top: 2px solid var(--primary);
+        }
+        .quick-action-link {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: var(--white); text-decoration: none; padding: 0.6rem;
+            font-size: 0.75rem; font-weight: 500; gap: 0.2rem; border-right: 1px solid #1E293B;
+        }
+        .quick-action-link i { font-size: 1.1rem; color: var(--primary); }
+        footer { background-color: var(--dark-blue); color: #64748B; padding: 2.5rem 1.5rem; text-align: center; font-size: 0.85rem; }
+
+        @media (max-width: 991px) {
+            .mobile-menu-toggle { display: block; }
+            nav {
+                position: fixed; top: 70px; left: -100%; width: 280px;
+                height: calc(100vh - 70px); background-color: var(--dark-blue);
+                transition: all 0.3s ease; padding: 2rem 1.5rem; z-index: 1800;
+            }
+            nav.mobile-active { left: 0; }
+            nav ul { flex-direction: column; align-items: flex-start; gap: 1.8rem; }
+            nav ul li { width: 100%; }
+            nav ul li a { display: block; font-size: 1.1rem; width: 100%; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+            .about-layout { grid-template-columns: 1fr; gap: 2rem; }
+        }
+        @media (max-width: 576px) {
+            .about-section { margin-top: 95px; padding-bottom: 100px; }
+            .story-card { padding: 1.8rem; }
+            .mobile-quick-actions { display: grid; }
+            footer { padding-bottom: 5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-wrapper">
+                <img src="logo.png" alt="Wara Wara Logo" class="logo-img" onerror="this.style.display='none'; document.getElementById('logoFallbackText').style.display='block';">
+                <div id="logoFallbackText" class="logo-fallback" style="display: none;">
+                    WARA WARA <span>CONSTRUCTION & GENERAL SERVICES</span>
+                </div>
+            </a>
+
+            <button class="mobile-menu-toggle" aria-label="Toggle Menu" onclick="toggleMobileMenu()">
+                <i class="fa-solid fa-bars" id="menuIcon"></i>
+            </button>
+
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="store.html">Materials Store</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="watasai.html">Watasai Partner</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="about-section">
+        <div class="about-header">
+            <h2>Our Story & Identity</h2>
+            <p>Rooted in Kabala, coordinating robust structural logistics and engineering across Sierra Leone.</p>
+        </div>
+
+        <div class="about-layout">
+            <!-- Corrected Historical Narrative Card -->
+            <div class="story-card">
+                <p>Named proudly after the resilient peak configurations of the <strong>Wara Wara Mountains in Kabala, Koinadugu District</strong>, Wara Wara Construction & General Services stands for local engineering endurance, reliability, and community value.</p>
+                <p>Operating from our base at <strong>8 Shekie Bockarie Street, Kabala</strong>, our business delivers certified civil construction layouts, internal building electrical conduit designs, and regional material supplies.</p>
+                <p>Our operation is amplified by our foundational joint venture with <strong>Watasai Stone Investment</strong>, our major investment and trading partner. Rather than a standalone quarrying firm, Watasai Stone functions as our strategic procurement arm, managing and coordinating large-scale wholesale supply pipelines for both high-grade building materials and specialized electrical components. This powerful trade union allows us to bypass middlemen, maintain predictable material costs, and pass those savings directly on to our clients.</p>
+            </div>
+
+            <div class="values-sidebar">
+                <div class="value-box">
+                    <h4><i class="fa-solid fa-bullseye"></i> Our Mission</h4>
+                    <p>To deliver quality construction and electrical projects using premier local materials coordinated through robust investment trade lines.</p>
+                </div>
+                <div class="value-box">
+                    <h4><i class="fa-solid fa-eye"></i> Our Vision</h4>
+                    <p>To be the leading indigenous infrastructure firm recognized for engineering excellence and supply coordination reliability.</p>
+                </div>
+            </div>
+        </div>
+
+        <section style="margin-top: 3rem;">
+            <h3 class="team-title">Meet Our Leadership</h3>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="avatar-container">
+                        <img src="nabieu.jpg" alt="Nabieu Conteh" onerror="this.style.display='none'; document.getElementById('nabieuFallback').style.display='block';">
+                        <div id="nabieuFallback" class="avatar-fallback-text" style="display: none;">Nabieu Conteh Photo</div>
+                    </div>
+                    <h3>Nabieu Conteh</h3>
+                    <span class="role">Managing Director / Head of Operations</span>
+                    <p class="bio">Directing our regional development pipelines, corporate wholesale trade alignments, and strategic commercial construction contracts.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="mobile-quick-actions">
+        <a href="tel:+23276667575" class="quick-action-link"><i class="fa-solid fa-phone"></i><span>Call Office</span></a>
+        <a href="https://wa.me." target="_blank" class="quick-action-link" style="border-right: none;"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Wara Wara Construction & General Services Joint Venture. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            const menuIcon = document.getElementById('menuIcon');
+            nav.classList.toggle('mobile-active');
+            if (nav.classList.contains('mobile-active')) {
+                menuIcon.className = 'fa-solid fa-xmark';
+            } else {
+                menuIcon.className = 'fa-solid fa-bars';
+            }
+        }
+        document.addEventListener('click', function(e) {
+            const nav = document.getElementById('mainNav');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            if (nav.classList.contains('mobile-active') && !nav.contains(e.target) && !toggle.contains(e.target)) {
+                toggleMobileMenu();
+            }
+        });
+    </script>
+</body>
+</html>

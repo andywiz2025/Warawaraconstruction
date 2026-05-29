@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Wara Wara Construction & General Services</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        :root {
+            --primary: #FF7A00;       /* Gold/Orange Branding Accent */
+            --secondary: #0A1D37;     /* Deep Corporate Navy */
+            --dark-blue: #061324;     /* Core Site Base Canvas */
+            --light-bg: #F4F6F9;      /* Background Layout Gray Tint */
+            --white: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+        }
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        header {
+            background-color: var(--secondary);
+            position: fixed; width: 100%; top: 0; left: 0; z-index: 2000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0.8rem 1.5rem; height: 70px;
+        }
+        .logo-wrapper { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 48px; width: auto; object-fit: contain; display: block; }
+        .logo-fallback {
+            color: var(--white); font-weight: 700; font-size: 1.1rem;
+            text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;
+        }
+        .logo-fallback span {
+            color: var(--primary); display: block; font-size: 0.75rem;
+            font-weight: 500; letter-spacing: 1px;
+        }
+        nav ul { display: flex; list-style: none; gap: 1.5rem; align-items: center; }
+        nav ul li a {
+            color: #CBD5E1; text-decoration: none;
+            font-weight: 500; font-size: 0.95rem; padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+        nav ul li a:hover, nav ul li a.active { color: var(--primary); }
+        .mobile-menu-toggle {
+            display: none; background: none; border: none;
+            color: var(--white); font-size: 1.5rem; cursor: pointer;
+            padding: 0.5rem; z-index: 2500;
+        }
+
+        /* Services Layout System Architecture */
+        .services-section {
+            max-width: 1200px; margin: 110px auto 60px;
+            padding: 0 1.5rem;
+        }
+        .services-header { margin-bottom: 3rem; }
+        .services-header h2 { color: var(--secondary); font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .services-header p { color: var(--text-muted); font-size: 1rem; max-width: 700px; }
+
+        .services-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;
+        }
+        .service-card {
+            background: var(--white); border-radius: 8px; padding: 2.5rem 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03); border-top: 4px solid var(--secondary);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .service-card:hover {
+            transform: translateY(-4px); border-top-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        }
+        .icon-box {
+            width: 60px; height: 60px; background-color: #F0F4F8;
+            border-radius: 6px; display: flex; align-items: center;
+            justify-content: center; margin-bottom: 1.5rem; transition: background 0.3s ease;
+        }
+        .icon-box i { font-size: 1.8rem; color: var(--secondary); }
+        .service-card:hover .icon-box { background-color: #FFF3E0; }
+        .service-card:hover .icon-box i { color: var(--primary); }
+
+        .service-card h3 { color: var(--secondary); font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; }
+        .service-card p { color: #475569; font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; }
+        
+        .feature-list { list-style: none; margin-bottom: 2rem; }
+        .feature-list li {
+            font-size: 0.9rem; color: #475569; margin-bottom: 0.6rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+        .feature-list li i { color: var(--primary); font-size: 0.85rem; }
+
+        .btn-action {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+            width: 100%; padding: 0.8rem; background-color: var(--secondary); color: var(--white);
+            border: none; border-radius: 6px; font-weight: 600; text-decoration: none; font-size: 0.9rem;
+            transition: background 0.2s ease;
+        }
+        .btn-action:hover { background-color: var(--primary); }
+
+        .mobile-quick-actions {
+            display: none; position: fixed; bottom: 0; left: 0; width: 100%;
+            background-color: var(--secondary); grid-template-columns: 1fr 1fr;
+            z-index: 1500; border-top: 2px solid var(--primary);
+        }
+        .quick-action-link {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: var(--white); text-decoration: none; padding: 0.6rem;
+            font-size: 0.75rem; font-weight: 500; gap: 0.2rem; border-right: 1px solid #1E293B;
+        }
+        .quick-action-link i { font-size: 1.1rem; color: var(--primary); }
+        footer { background-color: var(--dark-blue); color: #64748B; padding: 2.5rem 1.5rem; text-align: center; font-size: 0.85rem; }
+
+        @media (max-width: 991px) {
+            .mobile-menu-toggle { display: block; }
+            nav {
+                position: fixed; top: 70px; left: -100%; width: 280px;
+                height: calc(100vh - 70px); background-color: var(--dark-blue);
+                transition: all 0.3s ease; padding: 2rem 1.5rem; z-index: 1800;
+            }
+            nav.mobile-active { left: 0; }
+            nav ul { flex-direction: column; align-items: flex-start; gap: 1.8rem; }
+            nav ul li { width: 100%; }
+            nav ul li a { display: block; font-size: 1.1rem; width: 100%; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        }
+        @media (max-width: 576px) {
+            .services-section { margin-top: 95px; padding-bottom: 100px; }
+            .mobile-quick-actions { display: grid; }
+            footer { padding-bottom: 5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-wrapper">
+                <img src="logo.png" alt="Wara Wara Logo" class="logo-img" onerror="this.style.display='none'; document.getElementById('logoFallbackText').style.display='block';">
+                <div id="logoFallbackText" class="logo-fallback" style="display: none;">
+                    WARA WARA <span>CONSTRUCTION & GENERAL SERVICES</span>
+                </div>
+            </a>
+
+            <button class="mobile-menu-toggle" aria-label="Toggle Menu" onclick="toggleMobileMenu()">
+                <i class="fa-solid fa-bars" id="menuIcon"></i>
+            </button>
+
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="store.html">Materials Store</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="watasai.html">Watasai Partner</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="services-section">
+        <div class="services-header">
+            <h2>Our Service Pillars</h2>
+            <p>Wara Wara Construction delivers integrated engineering infrastructure solutions, localized raw material logistics, and safety-certified power installations.</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Pillar 1: Civil Engineering -->
+            <div class="service-card">
+                <div>
+                    <div class="icon-box"><i class="fa-solid fa-helmet-safety"></i></div>
+                    <h3>Civil & Structural Construction</h3>
+                    <p>Comprehensive layout execution across residential, commercial real estate complexes, public infrastructure leveling, and heavy structural masonry frameworks.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Residential Structural Framing</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Commercial Real Estate Layouts</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Concrete Grading & Foundations</li>
+                    </ul>
+                </div>
+                <a href="contact.html" class="btn-action">Request Project Tender</a>
+            </div>
+
+            <!-- Pillar 2: Materials Fleet Logistics -->
+            <div class="service-card">
+                <div>
+                    <div class="icon-box"><i class="fa-solid fa-truck-moving"></i></div>
+                    <h3>Building Materials Supply</h3>
+                    <p>Direct fleet logistics handling bulk distribution of high-grade construction components, ensuring your job site remains fully supplied without missing timelines.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Watasai Granite Aggregates</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Structural Foundation Sand</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Bulk Cement & Iron Reinforcements</li>
+                    </ul>
+                </div>
+                <a href="store.html" class="btn-action">Browse Materials Catalog</a>
+            </div>
+
+            <!-- Pillar 3: Electrical Systems -->
+            <div class="service-card">
+                <div>
+                    <div class="icon-box"><i class="fa-solid fa-plug-circle-bolt"></i></div>
+                    <h3>Electrical Engineering</h3>
+                    <p>Certified electrical configurations ranging from internal conduit wiring architecture to industrial electrical panels and green power grids.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Internal Conduit Wiring Layouts</li>
+                        <li><i class="fa-solid fa-circle-check"></i> 12-Way Distribution Panel Tuning</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Sustainable Backup Solar Grids</li>
+                    </ul>
+                </div>
+                <a href="contact.html" class="btn-action">Request System Assessment</a>
+            </div>
+        </div>
+    </main>
+
+    <div class="mobile-quick-actions">
+        <a href="tel:+23276667575" class="quick-action-link"><i class="fa-solid fa-phone"></i><span>Call Office</span></a>
+        <a href="https://wa.me." target="_blank" class="quick-action-link" style="border-right: none;"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Wara Wara Construction & General Services Joint Venture. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            const menuIcon = document.getElementById('menuIcon');
+            nav.classList.toggle('mobile-active');
+            if (nav.classList.contains('mobile-active')) {
+                menuIcon.className = 'fa-solid fa-xmark';
+            } else {
+                menuIcon.className = 'fa-solid fa-bars';
+            }
+        }
+
+        document.addEventListener('click', function(e) {
+            const nav = document.getElementById('mainNav');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            if (nav.classList.contains('mobile-active') && !nav.contains(e.target) && !toggle.contains(e.target)) {
+                toggleMobileMenu();
+            }
+        });
+    </script>
+</body>
+</html>

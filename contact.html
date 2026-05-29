@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Wara Wara Construction & General Services</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        :root {
+            --primary: #FF7A00;       /* Gold/Orange Logo Accent */
+            --secondary: #0A1D37;     /* Deep Corporate Navy */
+            --dark-blue: #061324;     /* Core Site Base Canvas */
+            --light-bg: #F4F6F9;      /* Background Area Tint */
+            --white: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --whatsapp-green: #25D366;
+        }
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        header {
+            background-color: var(--secondary);
+            position: fixed; width: 100%; top: 0; left: 0; z-index: 2000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0.8rem 1.5rem; height: 70px;
+        }
+        .logo-wrapper { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 48px; width: auto; object-fit: contain; display: block; }
+        .logo-fallback {
+            color: var(--white); font-weight: 700; font-size: 1.1rem;
+            text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.2;
+        }
+        .logo-fallback span {
+            color: var(--primary); display: block; font-size: 0.75rem;
+            font-weight: 500; letter-spacing: 1px;
+        }
+        nav ul { display: flex; list-style: none; gap: 1.5rem; align-items: center; }
+        nav ul li a {
+            color: #CBD5E1; text-decoration: none;
+            font-weight: 500; font-size: 0.95rem; padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+        nav ul li a:hover, nav ul li a.active { color: var(--primary); }
+        .mobile-menu-toggle {
+            display: none; background: none; border: none;
+            color: var(--white); font-size: 1.5rem; cursor: pointer;
+            padding: 0.5rem; z-index: 2500;
+        }
+        
+        /* Contact Content Grid Architecture */
+        .contact-section {
+            max-width: 1200px; margin: 110px auto 60px;
+            padding: 0 1.5rem;
+        }
+        .contact-header { margin-bottom: 2.5rem; }
+        .contact-header h2 { color: var(--secondary); font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .contact-header p { color: var(--text-muted); font-size: 1rem; }
+        
+        .contact-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;
+        }
+        .info-card {
+            background: var(--white); padding: 2rem; border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03); margin-bottom: 1.5rem;
+            border-left: 4px solid var(--secondary);
+        }
+        .info-card:last-child { margin-bottom: 0; }
+        .info-card h3 {
+            color: var(--secondary); font-size: 1.1rem; font-weight: 700;
+            margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem;
+        }
+        .info-card h3 i { color: var(--primary); }
+        .info-card p { color: #475569; font-size: 0.95rem; line-height: 1.6; }
+        
+        /* Direct Communications Action Hub styles */
+        .chat-hub { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem; }
+        .whatsapp-channel-btn {
+            background-color: var(--whatsapp-green); color: var(--white);
+            padding: 0.8rem 1.2rem; border-radius: 6px; text-decoration: none;
+            font-weight: 600; font-size: 0.9rem; display: inline-flex;
+            align-items: center; justify-content: center; gap: 0.6rem;
+            transition: all 0.2s ease; border: none; cursor: pointer; width: 100%;
+        }
+        .whatsapp-channel-btn:hover { background-color: #128C7E; transform: translateY(-1px); }
+        .whatsapp-channel-btn.backup { background-color: #128C7E; }
+        .whatsapp-channel-btn.backup:hover { background-color: #075E54; }
+        
+        .form-box {
+            background: var(--white); padding: 2.5rem; border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); height: fit-content;
+        }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 0.4rem; color: var(--secondary); }
+        .form-control {
+            width: 100%; padding: 0.85rem 1rem; border: 2px solid #E2E8F0;
+            border-radius: 6px; font-size: 0.95rem; outline: none; transition: all 0.3s ease;
+        }
+        .form-control:focus { border-color: var(--primary); }
+        .btn-submit {
+            background-color: var(--primary); color: var(--white);
+            font-weight: 700; font-size: 0.95rem; border: none; width: 100%;
+            padding: 1rem; border-radius: 6px; cursor: pointer; text-transform: uppercase;
+            letter-spacing: 0.5px; transition: background 0.2s;
+        }
+        .btn-submit:hover { background-color: #e06c00; }
+        
+        .mobile-quick-actions {
+            display: none; position: fixed; bottom: 0; left: 0; width: 100%;
+            background-color: var(--secondary); grid-template-columns: 1fr 1fr;
+            z-index: 1500; border-top: 2px solid var(--primary);
+        }
+        .quick-action-link {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: var(--white); text-decoration: none; padding: 0.6rem;
+            font-size: 0.75rem; font-weight: 500; gap: 0.2rem; border-right: 1px solid #1E293B;
+        }
+        .quick-action-link i { font-size: 1.1rem; color: var(--primary); }
+        footer { background-color: var(--dark-blue); color: #64748B; padding: 2.5rem 1.5rem; text-align: center; font-size: 0.85rem; }
+        
+        @media (max-width: 991px) {
+            .mobile-menu-toggle { display: block; }
+            nav {
+                position: fixed; top: 70px; left: -100%; width: 280px;
+                height: calc(100vh - 70px); background-color: var(--dark-blue);
+                transition: all 0.3s ease; padding: 2rem 1.5rem; z-index: 1800;
+            }
+            nav.mobile-active { left: 0; }
+            nav ul { flex-direction: column; align-items: flex-start; gap: 1.8rem; }
+            nav ul li { width: 100%; }
+            nav ul li a { display: block; font-size: 1.1rem; width: 100%; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+            .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+        }
+        @media (max-width: 576px) {
+            .contact-section { margin-top: 95px; padding-bottom: 100px; }
+            .form-box { padding: 1.8rem; }
+            .mobile-quick-actions { display: grid; }
+            footer { padding-bottom: 5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-wrapper">
+                <img src="logo.png" alt="Wara Wara Logo" class="logo-img" onerror="this.style.display='none'; document.getElementById('logoFallbackText').style.display='block';">
+                <div id="logoFallbackText" class="logo-fallback" style="display: none;">
+                    WARA WARA <span>CONSTRUCTION & GENERAL SERVICES</span>
+                </div>
+            </a>
+
+            <button class="mobile-menu-toggle" aria-label="Toggle Menu" onclick="toggleMobileMenu()">
+                <i class="fa-solid fa-bars" id="menuIcon"></i>
+            </button>
+
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="store.html">Materials Store</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="watasai.html">Watasai Partner</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contact-section">
+        <div class="contact-header">
+            <h2>Contact Our Operations Desk</h2>
+            <p>Reach out directly to our offices in Kabala. Select a mobile channel to chat immediately with our project estimation team.</p>
+        </div>
+
+        <div class="contact-grid">
+            <!-- Left Data Column: Communication Gateways -->
+            <div>
+                <div class="info-card" style="border-left-color: var(--primary);">
+                    <h3><i class="fa-solid fa-comments"></i> Direct WhatsApp Desks</h3>
+                    <p style="margin-bottom: 1rem;">Click below to launch an instant message thread with either operational number listed on our letterhead:</p>
+                    <div class="chat-hub">
+                        <a href="https://wa.me." target="_blank" class="whatsapp-channel-btn">
+                            <i class="fa-brands fa-whatsapp"></i> Chat Primary Desk (076-667575)
+                        </a>
+                        <a href="https://wa.me." target="_blank" class="whatsapp-channel-btn backup">
+                            <i class="fa-brands fa-whatsapp"></i> Chat Operations Desk (077-263939)
+                        </a>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fa-solid fa-location-dot"></i> HQ Office Address</h3>
+                    <p style="font-weight: 600; color: var(--secondary);">Wara Wara Construction Base</p>
+                    <p>8 Shekie Bockarie Street</p>
+                    <p>Kabala, Koinadugu District, Sierra Leone</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fa-solid fa-envelope"></i> Digital Mail Channel</h3>
+                    <p>Send project tenders and blueprints directly to:</p>
+                    <p style="margin-top: 0.3rem;"><a href="mailto:wararaconstructionkoinadugu@gmail.com" style="color: var(--primary); font-weight: 600; text-decoration: none;">wararaconstructionkoinadugu@gmail.com</a></p>
+                </div>
+            </div>
+
+            <!-- Right Data Column: Email Contact Form -->
+            <div class="form-box">
+                <h3 style="color: var(--secondary); margin-bottom: 1.5rem; font-weight: 700;">Leave a Message</h3>
+                <form onsubmit="event.preventDefault(); alert('Your inquiry has been captured. Our operations team will follow up shortly.');">
+                    <div class="form-group">
+                        <label>Your Name / Organization</label>
+                        <input type="text" class="form-control" required placeholder="Ex. Project Manager">
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Phone Number</label>
+                        <input type="tel" class="form-control" required placeholder="076...">
+                    </div>
+                    <div class="form-group">
+                        <label>Service Domain Required</label>
+                        <select class="form-control" style="background:#fff; height:46px;">
+                            <option>Civil Structural Construction</option>
+                            <option>Building Materials Supply Fleet</option>
+                            <option>Electrical Systems & Design</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Scope Description</label>
+                        <textarea class="form-control" rows="4" required placeholder="Describe material volumes, items or site coordinates..."></textarea>
+                    </div>
+                    <button class="btn-submit">Submit Form</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div class="mobile-quick-actions">
+        <a href="tel:+23276667575" class="quick-action-link"><i class="fa-solid fa-phone"></i><span>Call Office</span></a>
+        <a href="https://wa.me." target="_blank" class="quick-action-link" style="border-right: none;"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Wara Wara Construction & General Services Joint Venture. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            const menuIcon = document.getElementById('menuIcon');
+            nav.classList.toggle('mobile-active');
+            if (nav.classList.contains('mobile-active')) {
+                menuIcon.className = 'fa-solid fa-xmark';
+            } else {
+                menuIcon.className = 'fa-solid fa-bars';
+            }
+        }
+
+        document.addEventListener('click', function(e) {
+            const nav = document.getElementById('mainNav');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            if (nav.classList.contains('mobile-active') && !nav.contains(e.target) && !toggle.contains(e.target)) {
+                toggleMobileMenu();
+            }
+        });
+    </script>
+</body>
+</html>
